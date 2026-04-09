@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O Barretão - Churrasco e Comida Regional | Areia-PB</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #1a1a2e;
+            background: #fef8f5;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        .header {
+            background: #0a0a1a;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            background: rgba(10, 10, 26, 0.95);
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1rem 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #e67e22, #d35400);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon i {
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text p {
+            font-size: 0.7rem;
+            color: #e67e22;
+            letter-spacing: 2px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #fff;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: #e67e22;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #e67e22;
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: #fff;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a1a3e 100%);
+            color: white;
+            padding: 160px 0 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.03"><path fill="white" d="M50,30 L70,50 L50,70 L30,50 Z M50,10 L80,40 L50,70 L20,40 Z"/></svg>') repeat;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(230, 126, 34, 0.2);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            margin-bottom: 20px;
+            border: 1px solid rgba(230, 126, 34, 0.3);
+        }
+
+        .hero-title {
+            font-size: 4.5rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            letter-spacing: -2px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .stars {
+            color: #f39c12;
+        }
+
+        .rating-badge {
+            background: rgba(255,255,255,0.1);
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: linear-gradient(135deg, #e67e22, #d35400);
+            color: white;
+            padding: 14px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(230, 126, 34, 0.3);
+        }
+
+        .btn-outline {
+            display: inline-block;
+            background: transparent;
+            color: white;
+            padding: 14px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            border: 2px solid white;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: #0a0a1a;
+            transform: translateY(-3px);
+        }
+
+        /* Sections */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-dark {
+            background: #f5f0ed;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #1a1a2e;
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        /* Menu Tabs */
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 28px;
+            background: white;
+            border: 2px solid #e0d6d0;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            color: #1a1a2e;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #e67e22, #d35400);
+            border-color: transparent;
+            color: white;
+        }
+
+        /* Menu Grid */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .menu-card-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .menu-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #e67e22;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .menu-badge.promo {
+            background: #27ae60;
+        }
+
+        .menu-card-content {
+            padding: 1.5rem;
+        }
+
+        .menu-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-card-header h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1a1a2e;
+        }
+
+        .price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #e67e22;
+        }
+
+        .price-old {
+            font-size: 0.9rem;
+            text-decoration: line-through;
+            color: #999;
+            margin-left: 5px;
+        }
+
+        .menu-card p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .btn-add-cart {
+            width: 100%;
+            background: #f0e6e0;
+            border: none;
+            padding: 10px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #1a1a2e;
+        }
+
+        .btn-add-cart:hover {
+            background: #e67e22;
+            color: white;
+        }
+
+        /* Cart Sidebar */
+        .cart-sidebar {
+            position: fixed;
+            right: -400px;
+            top: 0;
+            width: 400px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 30px rgba(0,0,0,0.1);
+            z-index: 1001;
+            transition: right 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-sidebar.open {
+            right: 0;
+        }
+
+        .cart-header {
+            padding: 20px;
+            background: #1a1a2e;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item-info h4 {
+            font-size: 0.9rem;
+        }
+
+        .cart-item-info p {
+            font-size: 0.8rem;
+            color: #e67e22;
+        }
+
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cart-item-actions button {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            background: #f0e6e0;
+        }
+
+        .cart-footer {
+            padding: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            display: none;
+        }
+
+        .cart-overlay.open {
+            display: block;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #e67e22;
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 50%;
+        }
+
+        /* Reviews */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .review-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .review-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #e67e22, #d35400);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        .review-stars {
+            color: #f39c12;
+            margin-top: 5px;
+        }
+
+        .review-text {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .review-likes {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #999;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        .review-likes i {
+            transition: color 0.3s;
+        }
+
+        .review-likes:hover i {
+            color: #e67e22;
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            height: 250px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            padding: 20px;
+            color: white;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        /* Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #e67e22, #d35400);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+
+        .service-icon i {
+            font-size: 2rem;
+            color: white;
+        }
+
+        .service-card h3 {
+            margin-bottom: 0.5rem;
+            color: #1a1a2e;
+        }
+
+        /* Newsletter */
+        .newsletter-section {
+            background: linear-gradient(135deg, #1a1a2e, #0a0a1a);
+            color: white;
+            text-align: center;
+            padding: 60px 0;
+        }
+
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 30px auto 0;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+        }
+
+        .newsletter-form button {
+            padding: 15px 30px;
+            background: #e67e22;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .newsletter-form button:hover {
+            background: #d35400;
+        }
+
+        /* Forms */
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e0d6d0;
+            border-radius: 12px;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            outline: none;
+            border-color: #e67e22;
+        }
+
+        /* Footer */
+        .footer {
+            background: #0a0a1a;
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            color: #e67e22;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p {
+            margin: 0.5rem 0;
+            opacity: 0.8;
+        }
+
+        .footer-section i {
+            margin-right: 10px;
+            color: #e67e22;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #e67e22;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 24px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+        }
+
+        /* WhatsApp Float */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25d366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 100;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        .whatsapp-float i {
+            font-size: 2rem;
+            color: white;
+        }
+
+        .pontos-badge {
+            position: fixed;
+            bottom: 110px;
+            right: 30px;
+            background: #1a1a2e;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            cursor: pointer;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pontos-badge i {
+            color: #f39c12;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background: #0a0a1a;
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                padding: 2rem 0;
+            }
+            
+            .nav-menu.active {
+                left: 0;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .hero-buttons .btn-primary, .hero-buttons .btn-outline {
+                display: block;
+                margin: 10px auto;
+                width: 80%;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .menu-tabs {
+                gap: 0.5rem;
+            }
+            
+            .tab-btn {
+                padding: 8px 16px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>O Barretão</h1>
+                        <p>CHURRASCO E REGIONAL</p>
+                    </div>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#home" class="nav-link">Início</a></li>
+                    <li><a href="#menu" class="nav-link">Cardápio</a></li>
+                    <li><a href="#avaliacoes" class="nav-link">Avaliações</a></li>
+                    <li><a href="#galeria" class="nav-link">Galeria</a></li>
+                    <li><a href="#servicos" class="nav-link">Serviços</a></li>
+                    <li><a href="#reserva" class="nav-link">Reservas</a></li>
+                    <li><a href="#contato" class="nav-link">Contato</a></li>
+                </ul>
+                <div class="cart-icon" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart" style="color: white; font-size: 1.3rem;"></i>
+                    <span class="cart-count" id="cart-count">0</span>
+                </div>
+                <div class="hamburger">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-cart"></i> Seu Pedido</h3>
+            <i class="fas fa-times" onclick="toggleCart()" style="cursor: pointer; font-size: 1.3rem;"></i>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <p style="text-align: center; color: #999;">Seu carrinho está vazio</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total">R$ 0,00</span>
+            </div>
+            <button class="btn-primary" style="width: 100%;" onclick="finalizarPedido()">Finalizar Pedido</button>
+        </div>
+    </div>
+
+    <div class="whatsapp-float" onclick="window.open('https://wa.me/5583999311735', '_blank')">
+        <i class="fab fa-whatsapp"></i>
+    </div>
+
+    <div class="pontos-badge" id="pontos-badge" style="display: none;">
+        <i class="fas fa-star"></i>
+        <span id="pontos-valor">0</span> pontos
+    </div>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-badge"><i class="fas fa-utensils"></i> Comida Regional com Churrasco</div>
+            <h1 class="hero-title">O Barretão</h1>
+            <p class="hero-subtitle">Ambiente rústico com o melhor da culinária regional e churrasco</p>
+            <div class="rating">
+                <div class="stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                </div>
+                <span style="font-weight: 600;">4,4 ★</span>
+                <span class="rating-badge">276 avaliações</span>
+                <span class="rating-badge">R$ 20-40 por pessoa</span>
+            </div>
+            <div class="hero-buttons">
+                <a href="#menu" class="btn-primary"><i class="fas fa-utensils"></i> Ver Cardápio</a>
+                <a href="#reserva" class="btn-outline"><i class="fas fa-calendar-alt"></i> Reservar Mesa</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="section">
+        <div class="container">
+            <h2 class="section-title">🥩 Nosso Cardápio</h2>
+            <p class="section-subtitle">Seleção especial com o melhor da culinária regional</p>
+            
+            <div class="menu-tabs">
+                <button class="tab-btn active" onclick="filterMenu('todos')">Todos</button>
+                <button class="tab-btn" onclick="filterMenu('carnes')">Carnes na Brasa</button>
+                <button class="tab-btn" onclick="filterMenu('pratos')">Pratos Regionais</button>
+                <button class="tab-btn" onclick="filterMenu('entradas')">Entradas</button>
+                <button class="tab-btn" onclick="filterMenu('bebidas')">Bebidas</button>
+                <button class="tab-btn" onclick="filterMenu('buffet')">Buffet</button>
+            </div>
+            
+            <div class="menu-grid" id="menu-grid">Carregando cardápio...</div>
+        </div>
+    </section>
+
+    <section id="avaliacoes" class="section section-dark">
+        <div class="container">
+            <h2 class="section-title">⭐ O que dizem nossos clientes</h2>
+            <p class="section-subtitle">Mais de 270 avaliações positivas</p>
+            <div class="reviews-grid" id="reviews-grid">Carregando avaliações...</div>
+        </div>
+    </section>
+
+    <section id="galeria" class="section">
+        <div class="container">
+            <h2 class="section-title">📸 Galeria</h2>
+            <p class="section-subtitle">Conheça nosso ambiente rústico e aconchegante</p>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=400" alt="Churrasco">
+                    <div class="gallery-overlay"><span>Churrasco na Brasa</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=400" alt="Carne de Sol">
+                    <div class="gallery-overlay"><span>Carne de Sol</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400" alt="Churrasco">
+                    <div class="gallery-overlay"><span>Churrasco Misto</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=400" alt="Ambiente">
+                    <div class="gallery-overlay"><span>Ambiente Rústico</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="servicos" class="section section-dark">
+        <div class="container">
+            <h2 class="section-title">🔥 Serviços e Informações</h2>
+            <p class="section-subtitle">Tudo o que você precisa saber sobre o Barretão</p>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-utensils"></i></div>
+                    <h3>Opções de Serviço</h3>
+                    <p>Refeição no local • Para viagem • Self-service</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-tree"></i></div>
+                    <h3>Ambiente</h3>
+                    <p>Rústico • Aconchegante • Familiar • Paisagem bonita</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-credit-card"></i></div>
+                    <h3>Pagamentos</h3>
+                    <p>Cartão crédito/débito • Dinheiro • Pix</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-child"></i></div>
+                    <h3>Família</h3>
+                    <p>Bom para crianças • Grupos • Refeições em família</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-parking"></i></div>
+                    <h3>Estacionamento</h3>
+                    <p>Estacionamento na rua • Fácil acesso</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-mountain"></i></div>
+                    <h3>Diferenciais</h3>
+                    <p>Bela paisagem • Comida regional • Preço acessível</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="reserva" class="section">
+        <div class="container">
+            <h2 class="section-title">📅 Faça sua Reserva</h2>
+            <p class="section-subtitle">Garanta sua mesa com antecedência</p>
+            <div class="form-container">
+                <form id="reserva-form">
+                    <div class="form-row">
+                        <div class="form-group"><input type="text" id="reserva-nome" placeholder="Seu nome" required></div>
+                        <div class="form-group"><input type="tel" id="reserva-telefone" placeholder="Seu telefone" required></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><input type="number" id="reserva-pessoas" placeholder="Número de pessoas" required></div>
+                        <div class="form-group"><input type="date" id="reserva-data" required></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><input type="time" id="reserva-horario" placeholder="Horário" required></div>
+                        <div class="form-group"><input type="text" id="reserva-obs" placeholder="Observações (opcional)"></div>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width: 100%;">Solicitar Reserva</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section id="contato" class="section section-dark">
+        <div class="container">
+            <h2 class="section-title">📝 Faça seu Pedido</h2>
+            <p class="section-subtitle">Delivery ou retirada no local</p>
+            <div class="form-container">
+                <form id="pedido-form" style="display: none;">
+                    <div class="form-row">
+                        <div class="form-group"><input type="text" id="pedido-nome" placeholder="Seu nome" required></div>
+                        <div class="form-group"><input type="tel" id="pedido-telefone" placeholder="Seu telefone" required></div>
+                    </div>
+                    <div class="form-group"><input type="text" id="pedido-endereco" placeholder="Endereço completo (para delivery)"></div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <select id="pedido-pagamento">
+                                <option value="dinheiro">Dinheiro</option>
+                                <option value="cartao">Cartão crédito/débito</option>
+                                <option value="pix">Pix</option>
+                            </select>
+                        </div>
+                        <div class="form-group"><input type="text" id="pedido-troco" placeholder="Troco para quanto? (opcional)"></div>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width: 100%;" id="finalizar-pedido-btn">Confirmar Pedido</button>
+                </form>
+                <div id="resumo-pedido" style="background: #f5f0ed; padding: 20px; border-radius: 16px; margin-bottom: 20px;">
+                    <h3>Resumo do Pedido</h3>
+                    <div id="resumo-itens"></div>
+                    <div style="margin-top: 15px; font-size: 1.2rem; font-weight: 700;">Total: <span id="resumo-total">R$ 0,00</span></div>
+                </div>
+                <button class="btn-primary" style="width: 100%; background: #27ae60;" onclick="document.getElementById('pedido-form').style.display = 'block'; this.style.display = 'none';">Confirmar Pedido</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="newsletter-section">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">📧 Receba Novidades</h2>
+            <p class="section-subtitle" style="color: rgba(255,255,255,0.8);">Cadastre-se e receba ofertas exclusivas</p>
+            <form class="newsletter-form" id="newsletter-form">
+                <input type="email" id="newsletter-email" placeholder="Seu melhor e-mail" required>
+                <button type="submit">Cadastrar</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>O Barretão</h4>
+                    <p>Churrasco e Comida Regional</p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/obarretaorestaurante/" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/p/O-Barret%C3%A3o-100069901820154/" target="_blank"><i class="fab fa-facebook"></i></a>
+                        <a href="https://wa.me/5583999311735" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Contato</h4>
+                    <p><i class="fab fa-whatsapp"></i> (83) 99931-1735</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Praça Ten. Juvenal Espinola, 444 - Areia, PB</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Horário de Funcionamento</h4>
+                    <p>Consulte disponibilidade</p>
+                    <p>Almoço e Jantar</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Links Rápidos</h4>
+                    <p><a href="#menu" style="color: white; text-decoration: none;">Cardápio</a></p>
+                    <p><a href="#reserva" style="color: white; text-decoration: none;">Reservas</a></p>
+                    <p><a href="#contato" style="color: white; text-decoration: none;">Pedidos</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 O Barretão Restaurante - Todos os direitos reservados</p>
+                <p style="font-size: 0.8rem;">Churrasco e Comida Regional | Areia - PB</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <i class="fas fa-check-circle" style="font-size: 4rem; color: #27ae60; margin-bottom: 20px;"></i>
+            <h3 id="modal-title">Pedido Realizado!</h3>
+            <p id="modal-message">Seu pedido foi enviado com sucesso!</p>
+            <button class="btn-primary" onclick="closeModal()" style="margin-top: 20px;">Fechar</button>
+        </div>
+    </div>
+
+    <script>
+        let produtos = [];
+        let carrinho = [];
+        let telefoneCliente = '';
+
+        async function loadData() {
+            try {
+                const menuRes = await fetch('/api/menu');
+                produtos = await menuRes.json();
+                displayMenu(produtos);
+                
+                const reviewsRes = await fetch('/api/reviews');
+                const reviews = await reviewsRes.json();
+                displayReviews(reviews);
+                
+                const tel = localStorage.getItem('cliente_telefone');
+                if (tel) {
+                    telefoneCliente = tel;
+                    carregarPontos(tel);
+                }
+            } catch(err) {
+                console.error('Erro:', err);
+                document.getElementById('menu-grid').innerHTML = '<p style="text-align:center; color:red;">Erro ao carregar cardápio</p>';
+            }
+        }
+
+        function displayMenu(menu) {
+            const grid = document.getElementById('menu-grid');
+            grid.innerHTML = menu.map(item => {
+                let precoHTML = `<span class="price">${item.preco}</span>`;
+                if (item.promocao && item.preco_promocional) {
+                    precoHTML = `<span class="price">${item.preco_promocional}</span>
+                                 <span class="price-old">${item.preco}</span>`;
+                }
+                return `
+                    <div class="menu-card" data-categoria="${item.categoria}">
+                        ${item.promocao ? '<div class="menu-badge promo">PROMOÇÃO</div>' : item.destaque ? '<div class="menu-badge">DESTAQUE</div>' : ''}
+                        <img class="menu-card-img" src="${item.imagem || 'https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=300'}" alt="${item.nome}" onerror="this.src='https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=300'">
+                        <div class="menu-card-content">
+                            <div class="menu-card-header">
+                                <h3>${item.nome}</h3>
+                                ${precoHTML}
+                            </div>
+                            <p>${item.descricao || ''}</p>
+                            <button class="btn-add-cart" onclick="adicionarAoCarrinho(${item.id}, '${item.nome}', '${item.promocao && item.preco_promocional ? item.preco_promocional : item.preco}', ${item.promocao && item.preco_promocional ? parseFloat(item.preco_promocional.replace('R$ ', '').replace(',', '.')) : parseFloat(item.preco.replace('R$ ', '').replace(',', '.'))})">
+                                <i class="fas fa-cart-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function displayReviews(reviews) {
+            const grid = document.getElementById('reviews-grid');
+            grid.innerHTML = reviews.map(r => `
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">${r.nome.charAt(0)}</div>
+                        <div>
+                            <h4>${r.nome}</h4>
+                            <div class="review-stars">${'⭐'.repeat(r.rating)}</div>
+                        </div>
+                    </div>
+                    <p class="review-text">${r.texto}</p>
+                    <div class="review-likes" onclick="curtirAvaliacao(${r.id})">
+                        <i class="fas fa-heart"></i> <span id="likes-${r.id}">${r.curtidas || 0}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function curtirAvaliacao(id) {
+            await fetch(`/api/reviews/${id}/curtir`, { method: 'POST' });
+            const span = document.getElementById(`likes-${id}`);
+            span.innerText = parseInt(span.innerText) + 1;
+        }
+
+        function filterMenu(categoria) {
+            const items = document.querySelectorAll('.menu-card');
+            items.forEach(item => {
+                if (categoria === 'todos' || item.dataset.categoria === categoria) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.innerText.toLowerCase().includes(categoria === 'todos' ? 'todos' : categoria)) {
+                    btn.classList.add('active');
+                }
+            });
+        }
+
+        function adicionarAoCarrinho(id, nome, precoTexto, precoNum) {
+            const itemExistente = carrinho.find(item => item.id === id);
+            if (itemExistente) {
+                itemExistente.quantidade++;
+            } else {
+                carrinho.push({ id, nome, preco: precoTexto, precoNum, quantidade: 1 });
+            }
+            atualizarCarrinho();
+        }
+
+        function atualizarCarrinho() {
+            const count = carrinho.reduce((sum, item) => sum + item.quantidade, 0);
+            document.getElementById('cart-count').innerText = count;
+            
+            const itemsDiv = document.getElementById('cart-items');
+            if (carrinho.length === 0) {
+                itemsDiv.innerHTML = '<p style="text-align: center; color: #999;">Seu carrinho está vazio</p>';
+                document.getElementById('cart-total').innerText = 'R$ 0,00';
+                return;
+            }
+            
+            itemsDiv.innerHTML = carrinho.map(item => `
+                <div class="cart-item">
+                    <div class="cart-item-info">
+                        <h4>${item.nome}</h4>
+                        <p>${item.preco}</p>
+                    </div>
+                    <div class="cart-item-actions">
+                        <button onclick="alterarQuantidade(${item.id}, -1)">-</button>
+                        <span>${item.quantidade}</span>
+                        <button onclick="alterarQuantidade(${item.id}, 1)">+</button>
+                    </div>
+                </div>
+            `).join('');
+            
+            const total = carrinho.reduce((sum, item) => sum + (item.precoNum * item.quantidade), 0);
+            document.getElementById('cart-total').innerText = `R$ ${total.toFixed(2).replace('.', ',')}`;
+        }
+
+        function alterarQuantidade(id, delta) {
+            const item = carrinho.find(i => i.id === id);
+            if (item) {
+                item.quantidade += delta;
+                if (item.quantidade <= 0) {
+                    carrinho = carrinho.filter(i => i.id !== id);
+                }
+                atualizarCarrinho();
+            }
+        }
+
+        function toggleCart() {
+            document.getElementById('cart-sidebar').classList.toggle('open');
+            document.getElementById('cart-overlay').classList.toggle('open');
+        }
+
+        function finalizarPedido() {
+            if (carrinho.length === 0) {
+                alert('Adicione itens ao carrinho primeiro!');
+                return;
+            }
+            toggleCart();
+            const resumoItens = document.getElementById('resumo-itens');
+            resumoItens.innerHTML = carrinho.map(item => `
+                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                    <span>${item.quantidade}x ${item.nome}</span>
+                    <span>${item.preco}</span>
+                </div>
+            `).join('');
+            const total = carrinho.reduce((sum, item) => sum + (item.precoNum * item.quantidade), 0);
+            document.getElementById('resumo-total').innerText = `R$ ${total.toFixed(2).replace('.', ',')}`;
+            document.getElementById('resumo-pedido').style.display = 'block';
+            document.getElementById('pedido-form').style.display = 'block';
+            document.querySelector('#contato .form-container .btn-primary').style.display = 'none';
+            window.scrollTo({ top: document.getElementById('contato').offsetTop, behavior: 'smooth' });
+        }
+
+        async function carregarPontos(telefone) {
+            const res = await fetch(`/api/cliente/${telefone}`);
+            const cliente = await res.json();
+            if (cliente && cliente.pontos > 0) {
+                document.getElementById('pontos-badge').style.display = 'flex';
+                document.getElementById('pontos-valor').innerText = cliente.pontos;
+            }
+        }
+
+        // Formulário de pedido
+        document.getElementById('pedido-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const nome = document.getElementById('pedido-nome').value;
+            const telefone = document.getElementById('pedido-telefone').value;
+            const endereco = document.getElementById('pedido-endereco').value;
+            const forma_pagamento = document.getElementById('pedido-pagamento').value;
+            const troco_para = document.getElementById('pedido-troco').value;
+            const total = carrinho.reduce((sum, item) => sum + (item.precoNum * item.quantidade), 0);
+            
+            localStorage.setItem('cliente_telefone', telefone);
+            
+            await fetch('/api/pedidos', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    cliente_nome: nome,
+                    cliente_telefone: telefone,
+                    cliente_endereco: endereco,
+                    itens: carrinho,
+                    total: `R$ ${total.toFixed(2).replace('.', ',')}`,
+                    tipo: endereco ? 'delivery' : 'retirada',
+                    forma_pagamento,
+                    troco_para
+                })
+            });
+            
+            const texto = `Olá! Meu nome é ${nome}. Telefone: ${telefone}. Pedido: ${carrinho.map(i => `${i.quantidade}x ${i.nome}`).join(', ')}. Total: R$ ${total.toFixed(2)}. ${endereco ? `Endereço: ${endereco}` : 'Retirada no local'}. Pagamento: ${forma_pagamento}.`;
+            window.open(`https://wa.me/5583999311735?text=${encodeURIComponent(texto)}`, '_blank');
+            
+            showModal('Pedido Realizado!', 'Seu pedido foi enviado com sucesso! Entraremos em contato para confirmar.');
+            carrinho = [];
+            atualizarCarrinho();
+            document.getElementById('pedido-form').reset();
+            document.getElementById('pedido-form').style.display = 'none';
+            document.querySelector('#contato .form-container .btn-primary').style.display = 'block';
+            document.getElementById('resumo-pedido').style.display = 'none';
+        });
+
+        // Formulário de reserva
+        document.getElementById('reserva-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const nome = document.getElementById('reserva-nome').value;
+            const telefone = document.getElementById('reserva-telefone').value;
+            const pessoas = document.getElementById('reserva-pessoas').value;
+            const data = document.getElementById('reserva-data').value;
+            const horario = document.getElementById('reserva-horario').value;
+            const observacoes = document.getElementById('reserva-obs').value;
+            
+            await fetch('/api/reservas', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ cliente_nome: nome, cliente_telefone: telefone, pessoas, data, horario, observacoes })
+            });
+            
+            const texto = `Olá! Gostaria de fazer uma reserva para ${pessoas} pessoa(s) no dia ${data} às ${horario}. Nome: ${nome}. Telefone: ${telefone}. Observações: ${observacoes}`;
+            window.open(`https://wa.me/5583999311735?text=${encodeURIComponent(texto)}`, '_blank');
+            showModal('Reserva Solicitada!', 'Sua reserva foi enviada! Entraremos em contato para confirmar.');
+            document.getElementById('reserva-form').reset();
+        });
+
+        // Newsletter
+        document.getElementById('newsletter-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('newsletter-email').value;
+            await fetch('/api/newsletter', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email })
+            });
+            showModal('Inscrito!', 'Você receberá nossas novidades por e-mail.');
+            document.getElementById('newsletter-email').value = '';
+        });
+
+        function showModal(title, message) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-message').innerText = message;
+            document.getElementById('modal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+
+        // Data mínima para reserva
+        const hoje = new Date().toISOString().split('T')[0];
+        document.getElementById('reserva-data').min = hoje;
+
+        // Menu mobile
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        hamburger?.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+        document.querySelectorAll('.nav-link').forEach(n => n.addEventListener('click', () => {
+            hamburger?.classList.remove('active');
+            navMenu?.classList.remove('active');
+        }));
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        loadData();
+    </script>
+</body>
+</html>
